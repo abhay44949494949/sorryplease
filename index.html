@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Akshita 🌸</title>
+    <style>
+        :root {
+            --pink: #ff4d6d;
+            --light-pink: #fff0f3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-pink);
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            color: #333;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section - Better for Mobile */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 { font-size: 2.5rem; color: var(--pink); margin: 0; }
+        .hero p { font-size: 1rem; color: #666; margin-top: 10px; }
+
+        /* Timeline Cards */
+        .timeline { padding: 20px; max-width: 500px; margin: auto; }
+        .memory-card {
+            background: white;
+            border: 3px solid #000;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            box-shadow: 6px 6px 0px #333;
+        }
+
+        /* Animation Stage - Height adjusted for mobile */
+        .stage {
+            height: 300px;
+            position: relative;
+            background: #fff;
+            border: 3px solid #000;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .character { font-size: 50px; position: absolute; bottom: 10px; transition: 0.5s; }
+        .boy { left: 5%; animation: approach 3s forwards; }
+        .girl { right: 5%; }
+
+        .item { position: absolute; font-size: 25px; opacity: 0; top: -10px; left: 40px; }
+        #chocIcon { opacity: 1; }
+
+        /* Sky Message - Smaller for mobile */
+        #sky-sorry {
+            position: absolute;
+            top: 30px;
+            width: 100%;
+            text-align: center;
+            font-size: 40px;
+            color: #ffcc00;
+            opacity: 0;
+            font-weight: bold;
+        }
+
+        /* Buttons Container - Spacing fixed */
+        .controls { 
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            padding: 50px 10px;
+            height: 100px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            border: 3px solid #000;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        #yesBtn { background: #4CAF50; color: white; }
+        #noBtn { background: #f44336; color: white; transition: 0.1s; }
+
+        @keyframes approach { from { left: 5%; } to { left: 25%; } }
+
+        canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9999; }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1>Sorry Akshita... 🥺</h1>
+        <p>I made a mistake, please scroll down...</p>
+    </section>
+
+    <div class="timeline">
+        <div class="memory-card">
+            <h3>The Snapchat Days 👻</h3>
+            <p>Wo streaks aur pyaari baatein... Hamari dosti mere liye bahut special hai.</p>
+        </div>
+        
+        <div class="stage" id="stage">
+            <div id="sky-sorry">S O R R Y</div>
+            <div class="character boy" id="boyChar">
+                👦
+                <span class="item" id="chocIcon">🍫</span>
+                <span class="item" id="roseIcon">🌹</span>
+            </div>
+            <div class="character girl" id="girlChar">👧</div>
+        </div>
+
+        <h2 style="text-align: center; color: var(--pink); font-size: 1.5rem;">Do you forgive me?</h2>
+        
+        <div class="controls" id="btnWrapper">
+            <button id="yesBtn" class="btn" onclick="celebrate()">YES</button>
+            <button id="noBtn" class="btn" onmouseover="moveNo()" ontouchstart="moveNo()" onclick="moveNo()">NO</button>
+        </div>
+    </div>
+
+    <canvas id="canvas"></canvas>
+
+    <script>
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            // Phone screen limits
+            const maxX = window.innerWidth - 100;
+            const maxY = window.innerHeight - 50;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            noBtn.style.position = "fixed";
+            noBtn.style.left = newX + 'px';
+            noBtn.style.top = newY + 'px';
+        }
+
+        function celebrate() {
+            const stage = document.getElementById('stage');
+            const sky = document.getElementById('sky-sorry');
+            const choc = document.getElementById('chocIcon');
+            const rose = document.getElementById('roseIcon');
+            const boy = document.getElementById('boyChar');
+            const girl = document.getElementById('girlChar');
+
+            stage.style.background = "#0f0f1a";
+            choc.style.opacity = "0";
+            rose.style.opacity = "1";
+            rose.style.transform = "translate(30px, -5px) scale(1.1)";
+            sky.style.opacity = "1";
+
+            // Hug Logic for Mobile
+            boy.style.left = "35%";
+            girl.style.right = "35%";
+            setTimeout(() => {
+                boy.innerHTML = "🫂"; 
+                girl.style.display = "none";
+                boy.style.fontSize = "70px";
+            }, 1000);
+
+            startHeartRain();
+            setTimeout(() => {
+                alert("Yay! I knew you're the best Akshita! ❤️✨");
+            }, 1500);
+        }
+
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let hearts = [];
+
+        function startHeartRain() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            setInterval(() => {
+                hearts.push({
+                    x: Math.random() * canvas.width,
+                    y: -20,
+                    size: Math.random() * 15 + 10,
+                    speed: Math.random() * 3 + 2,
+                    symbol: ['❤️', '💖', '🌸'][Math.floor(Math.random()*3)]
+                });
+            }, 100);
+            animate();
+        }
+
+        function animate() {
+            ctx.clearRect(0,0, canvas.width, canvas.height);
+            hearts.forEach((h, i) => {
+                h.y += h.speed;
+                ctx.font = h.size + 'px serif';
+                ctx.fillText(h.symbol, h.x, h.y);
+                if(h.y > canvas.height) hearts.splice(i, 1);
+            });
+            requestAnimationFrame(animate);
+        }
+    </script>
+</body>
+</html>
